@@ -11,7 +11,7 @@ exports.register = async ({ name, email, mobile, password }) => {
 
   const hashedPassword = await bcrypt.hash(password, 10);
   const user = await userRepo.create({
-    name, email, mobile, password: hashedPassword,
+    name, email, mobile, password: hashedPassword, role: 'customer', status: 'active',
   });
 
   const token = signToken({

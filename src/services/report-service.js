@@ -1,33 +1,27 @@
-const { Booking, Payment, User, Location, ParkingSlot } = require('../database');
-const { Op } = require('sequelize');
+const { db } = require('../lib/json-db');
+const { AppError } = require('../helpers/errors');
 
 exports.getDashboardStats = async () => {
   const today = new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const firstOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
 
-  const [
-    totalUsers,
-    todayBookings,
-    pendingBookings,
-    confirmedBookings,
-    availableSlots,
-    occupiedSlots,
-    revenueResult,
-  ] = await Promise.all([
-    User.count({ where: { role: 'customer' } }),
-    Booking.count({ where: { date: today } }),
-    Booking.count({ where: { booking_status: 'pending' } }),
-    Booking.count({ where: { booking_status: 'confirmed' } }),
-    ParkingSlot.count({ where: { status: 'available' } }),
-    ParkingSlot.count({ where: { status: 'occupied' } }),
-    Payment.sum('amount', {
-      where: {
-        status: 'success',
-        createdAt: {
-          [Op.gte]: new Date(new Date().setDate(1)),
-        },
-      },
-    }),
-  ]);
+  const usersDb = db('users');
+  const bookingsDb = db('bookings');
+  const slotsDb = db('parking_slots');
+  const paymentsDb = db('payments');
+
+  const totalUsers = usersDb.count({ where: { role: 'customer' } });
+  const todayBookings = bookingsDb.count({ where: { date: today } });
+  const pendingBookings = bookingsDb.count({ where: { booking_status: 'pending' } });
+  const confirmedBookings = bookingsDb.count({ where: { booking_status: 'confirmed' } });
+  const availableSlots = slotsDb.count({ where: { status: 'available' } });
+  const occupiedSlots = slotsDb.count({ where: { status: 'occupied' } });
+
+  const allPayments = paymentsDb.findAll({ where: { status: 'success' } });
+  const revenueThisMonth = allPayments
+    .filter(p => new Date(p.createdAt) >= firstOfMonth)
+    .reduce((sum, p) => sum + parseFloat(p.amount || 0), 0);
 
   const totalSlots = availableSlots + occupiedSlots;
 
@@ -36,7 +30,7 @@ exports.getDashboardStats = async () => {
     todayBookings,
     pendingBookings,
     confirmedBookings,
-    revenueThisMonth: revenueResult || 0,
+    revenueThisMonth,
     availableSlots,
     occupiedSlots,
     utilization: totalSlots > 0 ? Math.round((occupiedSlots / totalSlots) * 100) : 0,
@@ -44,22 +38,21 @@ exports.getDashboardStats = async () => {
 };
 
 exports.getRevenueReport = async ({ startDate, endDate }) => {
-  const where = { status: 'success' };
-  if (startDate) where.createdAt = { ...where.createdAt, [Op.gte]: new Date(startDate) };
-  if (endDate) where.createdAt = { ...where.createdAt, [Op.lte]: new Date(endDate) };
+  const payments = db('payments').findAll({ where: { status: 'success' } });
+  let filtered = payments;
+  if (startDate) filtered = filtered.filter(p => new Date(p.createdAt) >= new Date(startDate));
+  if (endDate) filtered = filtered.filter(p => new Date(p.createdAt) <= new Date(endDate));
 
-  const payments = await Payment.findAll({ where });
-  const totalRevenue = payments.reduce((sum, p) => sum + parseFloat(p.amount), 0);
+  const totalRevenue = filtered.reduce((sum, p) => sum + parseFloat(p.amount || 0), 0);
 
-  return { totalRevenue, totalTransactions: payments.length, payments };
+  return { totalRevenue, totalTransactions: filtered.length, payments: filtered };
 };
 
 exports.getBookingReport = async ({ startDate, endDate }) => {
-  const where = {};
-  if (startDate) where.date = { [Op.gte]: startDate };
-  if (endDate) where.date = { ...where.date, [Op.lte]: endDate };
+  let bookings = db('bookings').findAll();
+  if (startDate) bookings = bookings.filter(b => b.date >= startDate);
+  if (endDate) bookings = bookings.filter(b => b.date <= endDate);
 
-  const bookings = await Booking.findAll({ where });
   const statusCounts = {};
   bookings.forEach(b => {
     statusCounts[b.booking_status] = (statusCounts[b.booking_status] || 0) + 1;

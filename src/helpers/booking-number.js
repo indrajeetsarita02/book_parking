@@ -1,5 +1,5 @@
-const { BOOKING_NUMBER_PREFIX } = require('../lib/constants');
-const { sequelize } = require('../database');
+const { db } = require('../lib/json-db');
+const BOOKING_NUMBER_PREFIX = 'PBK';
 
 async function generateBookingNumber() {
   const date = new Date();
@@ -8,9 +8,9 @@ async function generateBookingNumber() {
   const dd = String(date.getDate()).padStart(2, '0');
   const dateStr = `${yy}${mm}${dd}`;
 
-  const query = `SELECT COUNT(*) as count FROM bookings WHERE created_at::date = CURRENT_DATE`;
-  const [result] = await sequelize.query(query);
-  const seq = String(Number(result[0]?.count || 0) + 1).padStart(4, '0');
+  const today = date.toISOString().split('T')[0];
+  const count = db('bookings').count({ where: { date: today } });
+  const seq = String(count + 1).padStart(4, '0');
 
   return `${BOOKING_NUMBER_PREFIX}${dateStr}${seq}`;
 }

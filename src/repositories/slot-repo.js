@@ -1,10 +1,23 @@
-const { ParkingSlot } = require('../database');
+const { db, resolveIncludes } = require('../lib/json-db');
 
-exports.findAndCountAll = (options) => ParkingSlot.findAndCountAll(options);
-exports.findAll = (options) => ParkingSlot.findAll(options);
-exports.findById = (id) => ParkingSlot.findByPk(id);
-exports.findByLocation = (locationId) => ParkingSlot.findAll({ where: { location_id: locationId } });
-exports.create = (data) => ParkingSlot.create(data);
-exports.bulkCreate = (data) => ParkingSlot.bulkCreate(data);
-exports.update = (id, data) => ParkingSlot.update(data, { where: { id } });
-exports.delete = (id) => ParkingSlot.destroy({ where: { id } });
+exports.findAndCountAll = ({ where, limit, offset, include, order } = {}) => {
+  const result = db('parking_slots').findAndCountAll({ where, limit, offset, order });
+  return { rows: resolveIncludes(result.rows, include), count: result.count };
+};
+
+exports.findAll = ({ where, include, order } = {}) => {
+  const rows = db('parking_slots').findAll({ where, order });
+  return resolveIncludes(rows, include);
+};
+
+exports.findById = (id) => db('parking_slots').findById(id);
+
+exports.findByLocation = (locationId) => db('parking_slots').findAll({ where: { location_id: Number(locationId) } });
+
+exports.create = (data) => db('parking_slots').create(data);
+
+exports.bulkCreate = (data) => db('parking_slots').bulkCreate(data);
+
+exports.update = (id, data) => db('parking_slots').update(id, data);
+
+exports.delete = (id) => db('parking_slots').delete(id);

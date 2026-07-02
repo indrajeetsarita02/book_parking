@@ -8,16 +8,15 @@ exports.getAll = async ({ page = 1, limit = 10, search, role, status }) => {
   if (role) where.role = role;
   if (status) where.status = status;
   if (search) {
-    where[require('sequelize').Op.or] = [
-      { name: { [require('sequelize').Op.like]: `%${search}%` } },
-      { email: { [require('sequelize').Op.like]: `%${search}%` } },
-      { mobile: { [require('sequelize').Op.like]: `%${search}%` } },
+    where.$or = [
+      { name: { $like: `%${search}%` } },
+      { email: { $like: `%${search}%` } },
+      { mobile: { $like: `%${search}%` } },
     ];
   }
 
   const { rows, count } = await userRepo.findAndCountAll({
     where, limit, offset,
-    attributes: { exclude: ['password'] },
     order: [['createdAt', 'DESC']],
   });
 
@@ -33,8 +32,7 @@ exports.getAll = async ({ page = 1, limit = 10, search, role, status }) => {
 exports.getById = async (id) => {
   const user = await userRepo.findById(id);
   if (!user) throw new AppError('User not found', 404);
-  const { password, ...userData } = user.toJSON();
-  return userData;
+  return user;
 };
 
 exports.create = async (data) => {
@@ -43,8 +41,7 @@ exports.create = async (data) => {
 
   const hashedPassword = await bcrypt.hash(data.password, 10);
   const user = await userRepo.create({ ...data, password: hashedPassword });
-  const { password, ...userData } = user.toJSON();
-  return userData;
+  return user;
 };
 
 exports.update = async (id, data) => {

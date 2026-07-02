@@ -1,0 +1,72 @@
+[
+  {
+    "booking_id": 1,
+    "transaction_id": "TXN250101PBK0001",
+    "amount": 177.00,
+    "payment_method": "razorpay",
+    "status": "success"
+  },
+  {
+    "booking_id": 2,
+    "transaction_id": "TXN250103PBK0002",
+    "amount": 177.00,
+    "payment_method": "razorpay",
+    "status": "success"
+  },
+  {
+    "booking_id": 3,
+    "transaction_id": "TXN250108PBK0003",
+    "amount": 177.00,
+    "payment_method": "razorpay",
+    "status": "success"
+  },
+  {
+    "booking_id": 4,
+    "transaction_id": "TXN250106PBK0004",
+    "amount": 177.00,
+    "payment_method": "razorpay",
+    "status": "success"
+  },
+  {
+    "booking_id": 5,
+    "transaction_id": "TXN250113PBK0005",
+    "amount": 177.00,
+    "payment_method": "razorpay",
+    "status": "pending"
+  },
+  {
+    "booking_id": 6,
+    "transaction_id": "TXN250113PBK0006",
+    "amount": 177.00,
+    "payment_method": "razorpay",
+    "status": "pending"
+  },
+  {
+    "booking_id": 7,
+    "transaction_id": "TXN250105PBK0007",
+    "amount": 177.00,
+    "payment_method": "razorpay",
+    "status": "refunded"
+  },
+  {
+    "booking_id": 8,
+    "transaction_id": "TXN250108PBK0008",
+    "amount": 177.00,
+    "payment_method": "razorpay",
+    "status": "success"
+  },
+  {
+    "booking_id": 9,
+    "transaction_id": "TXN250113PBK0009",
+    "amount": 118.00,
+    "payment_method": "razorpay",
+    "status": "pending"
+  },
+  {
+    "booking_id": 10,
+    "transaction_id": "TXN241225PBK0010",
+    "amount": 177.00,
+    "payment_method": "razorpay",
+    "status": "success"
+  }
+]

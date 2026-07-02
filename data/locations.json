@@ -1,0 +1,52 @@
+[
+  {
+    "name": "City Center Parking",
+    "address": "123 MG Road, Near Gateway of India",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "opening_time": "06:00",
+    "closing_time": "23:00",
+    "total_slots": 20,
+    "status": "active"
+  },
+  {
+    "name": "Railway Station Parking",
+    "address": "Platform 1, Central Railway",
+    "city": "Delhi",
+    "state": "Delhi",
+    "opening_time": "00:00",
+    "closing_time": "23:59",
+    "total_slots": 45,
+    "status": "active"
+  },
+  {
+    "name": "Mall Parking",
+    "address": "Phoenix Market City, Whitefield",
+    "city": "Bangalore",
+    "state": "Karnataka",
+    "opening_time": "08:00",
+    "closing_time": "22:00",
+    "total_slots": 30,
+    "status": "active"
+  },
+  {
+    "name": "Airport Parking",
+    "address": "Terminal 2, Chhatrapati Shivaji Airport",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "opening_time": "00:00",
+    "closing_time": "23:59",
+    "total_slots": 100,
+    "status": "active"
+  },
+  {
+    "name": "Hospital Parking",
+    "address": "Apollo Hospital, Jubilee Hills",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "opening_time": "00:00",
+    "closing_time": "23:59",
+    "total_slots": 25,
+    "status": "active"
+  }
+]

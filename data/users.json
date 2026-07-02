@@ -1,0 +1,155 @@
+[
+  {
+    "name": "Super Admin",
+    "email": "admin@parking.com",
+    "mobile": "9999999999",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "super_admin",
+    "status": "active",
+    "id": 1
+  },
+  {
+    "name": "Rahul Sharma",
+    "email": "rahul@parking.com",
+    "mobile": "9876543210",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "admin",
+    "status": "active",
+    "id": 2
+  },
+  {
+    "name": "Priya Patel",
+    "email": "priya@parking.com",
+    "mobile": "9876543211",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "admin",
+    "status": "active",
+    "id": 3
+  },
+  {
+    "name": "Amit Singh",
+    "email": "amit@parking.com",
+    "mobile": "9876543212",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "staff",
+    "status": "active",
+    "id": 4
+  },
+  {
+    "name": "Sneha Reddy",
+    "email": "sneha@parking.com",
+    "mobile": "9876543213",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "staff",
+    "status": "active",
+    "id": 5
+  },
+  {
+    "name": "Vikram Joshi",
+    "email": "vikram@parking.com",
+    "mobile": "9876543214",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "staff",
+    "status": "active",
+    "id": 6
+  },
+  {
+    "name": "Test User",
+    "email": "user@parking.com",
+    "mobile": "8888888888",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "customer",
+    "status": "active",
+    "id": 7
+  },
+  {
+    "name": "Neha Gupta",
+    "email": "neha@example.com",
+    "mobile": "8765432101",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "customer",
+    "status": "active",
+    "id": 8
+  },
+  {
+    "name": "Rajesh Kumar",
+    "email": "rajesh@example.com",
+    "mobile": "8765432102",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "customer",
+    "status": "active",
+    "id": 9
+  },
+  {
+    "name": "Anita Desai",
+    "email": "anita@example.com",
+    "mobile": "8765432103",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "customer",
+    "status": "active",
+    "id": 10
+  },
+  {
+    "name": "Suresh Iyer",
+    "email": "suresh@example.com",
+    "mobile": "8765432104",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "customer",
+    "status": "active",
+    "id": 11
+  },
+  {
+    "name": "Deepa Nair",
+    "email": "deepa@example.com",
+    "mobile": "8765432105",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "customer",
+    "status": "active",
+    "id": 12
+  },
+  {
+    "name": "Manish Verma",
+    "email": "manish@example.com",
+    "mobile": "8765432106",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "customer",
+    "status": "inactive",
+    "id": 13
+  },
+  {
+    "name": "Kavita Joshi",
+    "email": "kavita@example.com",
+    "mobile": "8765432107",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "customer",
+    "status": "active",
+    "id": 14
+  },
+  {
+    "name": "Rohan Mehta",
+    "email": "rohan@example.com",
+    "mobile": "8765432108",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "customer",
+    "status": "active",
+    "id": 15
+  },
+  {
+    "name": "Pooja Singh",
+    "email": "pooja@example.com",
+    "mobile": "8765432109",
+    "password": "$2b$10$rHIsotmPgS7XzpjxRSsSteNFDiLKOUX0R8T7ZBnnwrTQ9gaC0IKSq",
+    "role": "customer",
+    "status": "inactive",
+    "id": 16
+  },
+  {
+    "id": 17,
+    "name": "New User",
+    "email": "new@example.com",
+    "mobile": "9999999999",
+    "password": "$2b$10$WFFWg/fjAOhxE96Kt4Llbe1Ucu80j4ZSa2O2dxFTuOIXy9QDyF59e",
+    "createdAt": "2026-07-02T06:42:46.613Z",
+    "updatedAt": "2026-07-02T06:42:46.613Z"
+  }
+]
