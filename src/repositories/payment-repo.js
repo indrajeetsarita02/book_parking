@@ -1,9 +1,15 @@
-const { Payment } = require('../database');
+const { db } = require('../lib/json-db');
 
-exports.findAndCountAll = (options) => Payment.findAndCountAll(options);
-exports.findAll = (options) => Payment.findAll(options);
-exports.findById = (id) => Payment.findByPk(id);
-exports.findByBooking = (bookingId) => Payment.findOne({ where: { booking_id: bookingId } });
-exports.findByTransaction = (transactionId) => Payment.findOne({ where: { transaction_id: transactionId } });
-exports.create = (data) => Payment.create(data);
-exports.update = (id, data) => Payment.update(data, { where: { id } });
+exports.findAndCountAll = (options) => db('payments').findAndCountAll(options);
+
+exports.findAll = (options) => db('payments').findAll(options);
+
+exports.findById = (id) => db('payments').findById(id);
+
+exports.findByBooking = (bookingId) => db('payments').findOne({ where: { booking_id: Number(bookingId) } });
+
+exports.findByTransaction = (transactionId) => db('payments').findOne({ where: { transaction_id: transactionId } });
+
+exports.create = (data) => db('payments').create(data);
+
+exports.update = (id, data) => db('payments').update(id, data);

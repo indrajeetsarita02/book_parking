@@ -1,4 +1,5 @@
 const locationRepo = require('../repositories/location-repo');
+const slotRepo = require('../repositories/slot-repo');
 const { AppError } = require('../helpers/errors');
 
 exports.getAll = async ({ page = 1, limit = 10, city, state, status, search }) => {
@@ -8,10 +9,10 @@ exports.getAll = async ({ page = 1, limit = 10, city, state, status, search }) =
   if (state) where.state = state;
   if (status) where.status = status;
   if (search) {
-    where[require('sequelize').Op.or] = [
-      { name: { [require('sequelize').Op.like]: `%${search}%` } },
-      { address: { [require('sequelize').Op.like]: `%${search}%` } },
-      { city: { [require('sequelize').Op.like]: `%${search}%` } },
+    where.$or = [
+      { name: { $like: `%${search}%` } },
+      { address: { $like: `%${search}%` } },
+      { city: { $like: `%${search}%` } },
     ];
   }
 
@@ -32,8 +33,8 @@ exports.getAll = async ({ page = 1, limit = 10, city, state, status, search }) =
 exports.getById = async (id) => {
   const location = await locationRepo.findById(id);
   if (!location) throw new AppError('Location not found', 404);
-  const slots = await require('../repositories/slot-repo').findByLocation(id);
-  return { ...location.toJSON(), slots };
+  const slots = await slotRepo.findByLocation(id);
+  return { ...location, slots };
 };
 
 exports.create = async (data) => {

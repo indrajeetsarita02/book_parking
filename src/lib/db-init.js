@@ -1,14 +1,7 @@
-import sequelize from '../config/database';
-
 let initialized = false;
 
 async function initDatabase() {
-  try {
-    await sequelize.authenticate();
-    console.log('Database connected');
-  } catch (err) {
-    console.error('Database connection failed:', err);
-  }
+  console.log('Using JSON data store');
 }
 
 export async function ensureDbInit() {

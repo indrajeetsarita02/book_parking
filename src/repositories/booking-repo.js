@@ -1,39 +1,46 @@
-const { Booking, User, Location, ParkingSlot } = require('../database');
+const { db, resolveIncludes } = require('../lib/json-db');
 
-exports.findAndCountAll = (options) => Booking.findAndCountAll({
-  include: [
-    { model: User, attributes: ['id', 'name', 'email', 'mobile'] },
-    { model: Location, attributes: ['id', 'name', 'city', 'state'] },
-    { model: ParkingSlot, attributes: ['id', 'slot_number', 'floor'] },
-  ],
-  ...options,
-});
+const DEFAULT_INCLUDE = [
+  { model: { name: 'User' }, attributes: ['id', 'name', 'email', 'mobile'] },
+  { model: { name: 'Location' }, attributes: ['id', 'name', 'city', 'state'] },
+  { model: { name: 'ParkingSlot' }, attributes: ['id', 'slot_number', 'floor'] },
+];
 
-exports.findAll = (options) => Booking.findAll({
-  include: [
-    { model: User, attributes: ['id', 'name', 'email', 'mobile'] },
-    { model: Location, attributes: ['id', 'name', 'city', 'state'] },
-    { model: ParkingSlot, attributes: ['id', 'slot_number', 'floor'] },
-  ],
-  ...options,
-});
+const DETAIL_INCLUDE = [
+  { model: { name: 'User' }, attributes: ['id', 'name', 'email', 'mobile'] },
+  { model: { name: 'Location' }, attributes: ['id', 'name', 'address', 'city', 'state'] },
+  { model: { name: 'ParkingSlot' }, attributes: ['id', 'slot_number', 'floor', 'price_per_hour'] },
+];
 
-exports.findById = (id) => Booking.findByPk(id, {
-  include: [
-    { model: User, attributes: ['id', 'name', 'email', 'mobile'] },
-    { model: Location, attributes: ['id', 'name', 'address', 'city', 'state'] },
-    { model: ParkingSlot, attributes: ['id', 'slot_number', 'floor', 'price_per_hour'] },
-  ],
-});
+exports.findAndCountAll = (options) => {
+  const { include, ...rest } = options;
+  const result = db('bookings').findAndCountAll(rest);
+  return { rows: resolveIncludes(result.rows, include || DEFAULT_INCLUDE), count: result.count };
+};
 
-exports.findOverlapping = (slotId, date, startTime, endTime) => Booking.findAll({
+exports.findAll = (options) => {
+  const { include, ...rest } = options;
+  const rows = db('bookings').findAll(rest);
+  return resolveIncludes(rows, include || DEFAULT_INCLUDE);
+};
+
+exports.findById = (id) => {
+  const row = db('bookings').findById(id);
+  if (!row) return null;
+  const resolved = resolveIncludes([row], DETAIL_INCLUDE);
+  return resolved[0] || null;
+};
+
+exports.findOverlapping = (slotId, date, startTime, endTime) => db('bookings').findAll({
   where: {
-    slot_id: slotId,
+    slot_id: Number(slotId),
     date,
     booking_status: ['pending', 'confirmed', 'checked_in'],
   },
 });
 
-exports.create = (data) => Booking.create(data);
-exports.update = (id, data) => Booking.update(data, { where: { id } });
-exports.delete = (id) => Booking.destroy({ where: { id } });
+exports.create = (data) => db('bookings').create(data);
+
+exports.update = (id, data) => db('bookings').update(id, data);
+
+exports.delete = (id) => db('bookings').delete(id);

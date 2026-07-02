@@ -1,0 +1,185 @@
+[
+  {
+    "location_id": 1,
+    "slot_number": "C1",
+    "floor": "Ground",
+    "vehicle_type": "car",
+    "status": "occupied",
+    "price_per_hour": 50,
+    "id": 1
+  },
+  {
+    "location_id": 1,
+    "slot_number": "C2",
+    "floor": "Ground",
+    "vehicle_type": "car",
+    "status": "occupied",
+    "price_per_hour": 50,
+    "id": 2
+  },
+  {
+    "location_id": 1,
+    "slot_number": "C3",
+    "floor": "Ground",
+    "vehicle_type": "car",
+    "status": "available",
+    "price_per_hour": 50,
+    "id": 3,
+    "updatedAt": "2026-07-02T07:02:08.257Z"
+  },
+  {
+    "location_id": 1,
+    "slot_number": "C4",
+    "floor": "Ground",
+    "vehicle_type": "car",
+    "status": "available",
+    "price_per_hour": 50,
+    "id": 4
+  },
+  {
+    "location_id": 1,
+    "slot_number": "C5",
+    "floor": "Ground",
+    "vehicle_type": "car",
+    "status": "reserved",
+    "price_per_hour": 50,
+    "id": 5,
+    "updatedAt": "2026-07-02T06:42:52.745Z"
+  },
+  {
+    "location_id": 1,
+    "slot_number": "C6",
+    "floor": "Ground",
+    "vehicle_type": "car",
+    "status": "available",
+    "price_per_hour": 50,
+    "id": 6
+  },
+  {
+    "location_id": 1,
+    "slot_number": "C7",
+    "floor": "Ground",
+    "vehicle_type": "car",
+    "status": "available",
+    "price_per_hour": 50,
+    "id": 7
+  },
+  {
+    "location_id": 1,
+    "slot_number": "C8",
+    "floor": "Ground",
+    "vehicle_type": "car",
+    "status": "available",
+    "price_per_hour": 50,
+    "id": 8
+  },
+  {
+    "location_id": 1,
+    "slot_number": "C9",
+    "floor": "Ground",
+    "vehicle_type": "car",
+    "status": "available",
+    "price_per_hour": 50,
+    "id": 9
+  },
+  {
+    "location_id": 1,
+    "slot_number": "C10",
+    "floor": "Ground",
+    "vehicle_type": "car",
+    "status": "available",
+    "price_per_hour": 50,
+    "id": 10,
+    "updatedAt": "2026-07-02T07:02:08.254Z"
+  },
+  {
+    "location_id": 1,
+    "slot_number": "B1",
+    "floor": "Ground",
+    "vehicle_type": "bike",
+    "status": "available",
+    "price_per_hour": 20,
+    "id": 11
+  },
+  {
+    "location_id": 1,
+    "slot_number": "B2",
+    "floor": "Ground",
+    "vehicle_type": "bike",
+    "status": "available",
+    "price_per_hour": 20,
+    "id": 12
+  },
+  {
+    "location_id": 1,
+    "slot_number": "B3",
+    "floor": "Ground",
+    "vehicle_type": "bike",
+    "status": "available",
+    "price_per_hour": 20,
+    "id": 13
+  },
+  {
+    "location_id": 1,
+    "slot_number": "B4",
+    "floor": "Ground",
+    "vehicle_type": "bike",
+    "status": "available",
+    "price_per_hour": 20,
+    "id": 14
+  },
+  {
+    "location_id": 1,
+    "slot_number": "B5",
+    "floor": "Ground",
+    "vehicle_type": "bike",
+    "status": "available",
+    "price_per_hour": 20,
+    "id": 15
+  },
+  {
+    "location_id": 1,
+    "slot_number": "B6",
+    "floor": "Ground",
+    "vehicle_type": "bike",
+    "status": "available",
+    "price_per_hour": 20,
+    "id": 16
+  },
+  {
+    "location_id": 1,
+    "slot_number": "B7",
+    "floor": "Ground",
+    "vehicle_type": "bike",
+    "status": "available",
+    "price_per_hour": 20,
+    "id": 17
+  },
+  {
+    "location_id": 1,
+    "slot_number": "B8",
+    "floor": "Ground",
+    "vehicle_type": "bike",
+    "status": "available",
+    "price_per_hour": 20,
+    "id": 18
+  },
+  {
+    "location_id": 1,
+    "slot_number": "B9",
+    "floor": "Ground",
+    "vehicle_type": "bike",
+    "status": "available",
+    "price_per_hour": 20,
+    "id": 19
+  },
+  {
+    "location_id": 1,
+    "slot_number": "B10",
+    "floor": "Ground",
+    "vehicle_type": "bike",
+    "status": "available",
+    "price_per_hour": 20,
+    "id": 20
+  }
+]
