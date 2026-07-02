@@ -1,8 +1,8 @@
-const slotRepo = require('../repositories/slot-repo');
-const locationRepo = require('../repositories/location-repo');
-const { AppError } = require('../helpers/errors');
+import * as slotRepo from '../repositories/slot-repo.js';
+import * as locationRepo from '../repositories/location-repo.js';
+import { AppError } from '../helpers/errors.js';
 
-exports.getAll = async ({ page = 1, limit = 50, location_id, vehicle_type, status }) => {
+export async function getAll({ page = 1, limit = 50, location_id, vehicle_type, status } = {}) {
   const offset = (page - 1) * limit;
   const where = {};
   if (location_id) where.location_id = location_id;
@@ -11,7 +11,7 @@ exports.getAll = async ({ page = 1, limit = 50, location_id, vehicle_type, statu
 
   const { rows, count } = await slotRepo.findAndCountAll({
     where, limit, offset,
-    include: [{ model: require('../models/Location'), attributes: ['id', 'name', 'city', 'state'] }],
+    include: [{ model: { name: 'Location' }, attributes: ['id', 'name', 'city', 'state'] }],
     order: [['slot_number', 'ASC']],
   });
 
@@ -22,9 +22,9 @@ exports.getAll = async ({ page = 1, limit = 50, location_id, vehicle_type, statu
       total: count, totalPages: Math.ceil(count / limit),
     },
   };
-};
+}
 
-exports.getByLocation = async (locationId, vehicleType) => {
+export async function getByLocation(locationId, vehicleType) {
   const location = await locationRepo.findById(locationId);
   if (!location) throw new AppError('Location not found', 404);
 
@@ -33,15 +33,15 @@ exports.getByLocation = async (locationId, vehicleType) => {
 
   const slots = await slotRepo.findAll({ where, order: [['slot_number', 'ASC']] });
   return slots;
-};
+}
 
-exports.getById = async (id) => {
+export async function getById(id) {
   const slot = await slotRepo.findById(id);
   if (!slot) throw new AppError('Slot not found', 404);
   return slot;
-};
+}
 
-exports.create = async (data) => {
+export async function create(data) {
   const location = await locationRepo.findById(data.location_id);
   if (!location) throw new AppError('Location not found', 404);
 
@@ -51,17 +51,17 @@ exports.create = async (data) => {
   await locationRepo.update(data.location_id, { total_slots: count.length });
 
   return slot;
-};
+}
 
-exports.update = async (id, data) => {
+export async function update(id, data) {
   const slot = await slotRepo.findById(id);
   if (!slot) throw new AppError('Slot not found', 404);
   await slotRepo.update(id, data);
-  return this.getById(id);
-};
+  return getById(id);
+}
 
-exports.delete = async (id) => {
+export async function deleteSlot(id) {
   const slot = await slotRepo.findById(id);
   if (!slot) throw new AppError('Slot not found', 404);
-  await slotRepo.delete(id);
-};
+  await slotRepo.deleteSlot(id);
+}

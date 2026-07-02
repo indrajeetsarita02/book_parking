@@ -1,13 +1,25 @@
-const { db } = require('../lib/json-db');
+import { db } from '../lib/json-db.js';
 
-exports.findAndCountAll = (options) => db('locations').findAndCountAll(options);
+export function findAndCountAll(options) {
+  return db('locations').findAndCountAll(options);
+}
 
-exports.findAll = (options) => db('locations').findAll(options);
+export function findAll(options) {
+  return db('locations').findAll(options);
+}
 
-exports.findById = (id) => db('locations').findById(id);
+export function findById(id) {
+  return db('locations').findById(id);
+}
 
-exports.create = (data) => db('locations').create(data);
+export function create(data) {
+  return db('locations').create(data);
+}
 
-exports.update = (id, data) => db('locations').update(id, data);
+export function update(id, data) {
+  return db('locations').update(id, data);
+}
 
-exports.delete = (id) => db('locations').delete(id);
+export function deleteLocation(id) {
+  return db('locations').delete(id);
+}

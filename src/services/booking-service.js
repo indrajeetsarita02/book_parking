@@ -1,9 +1,9 @@
-const bookingRepo = require('../repositories/booking-repo');
-const slotRepo = require('../repositories/slot-repo');
-const { generateBookingNumber } = require('../helpers/booking-number');
-const { AppError } = require('../helpers/errors');
+import * as bookingRepo from '../repositories/booking-repo.js';
+import * as slotRepo from '../repositories/slot-repo.js';
+import { generateBookingNumber } from '../helpers/booking-number.js';
+import { AppError } from '../helpers/errors.js';
 
-exports.getAll = async ({ page = 1, limit = 10, status, user_id, location_id, date, search }) => {
+export async function getAll({ page = 1, limit = 10, status, user_id, location_id, date, search } = {}) {
   const offset = (page - 1) * limit;
   const where = {};
   if (status) where.booking_status = status;
@@ -23,15 +23,15 @@ exports.getAll = async ({ page = 1, limit = 10, status, user_id, location_id, da
       total: count, totalPages: Math.ceil(count / limit),
     },
   };
-};
+}
 
-exports.getById = async (id) => {
+export async function getById(id) {
   const booking = await bookingRepo.findById(id);
   if (!booking) throw new AppError('Booking not found', 404);
   return booking;
-};
+}
 
-exports.getByUser = async (userId, { page = 1, limit = 10 }) => {
+export async function getByUser(userId, { page = 1, limit = 10 } = {}) {
   const offset = (page - 1) * limit;
   const { rows, count } = await bookingRepo.findAndCountAll({
     where: { user_id: userId },
@@ -46,9 +46,9 @@ exports.getByUser = async (userId, { page = 1, limit = 10 }) => {
       total: count, totalPages: Math.ceil(count / limit),
     },
   };
-};
+}
 
-exports.create = async (userId, data) => {
+export async function create(userId, data) {
   const slot = await slotRepo.findById(data.slot_id);
   if (!slot || slot.status === 'maintenance') {
     throw new AppError('Slot is not available', 400);
@@ -93,19 +93,19 @@ exports.create = async (userId, data) => {
 
   await slotRepo.update(data.slot_id, { status: 'reserved' });
   return booking;
-};
+}
 
-exports.confirm = async (id) => {
+export async function confirm(id) {
   const booking = await bookingRepo.findById(id);
   if (!booking) throw new AppError('Booking not found', 404);
   if (booking.booking_status !== 'pending') {
     throw new AppError('Only pending bookings can be confirmed', 400);
   }
   await bookingRepo.update(id, { booking_status: 'confirmed' });
-  return this.getById(id);
-};
+  return getById(id);
+}
 
-exports.cancel = async (id) => {
+export async function cancel(id) {
   const booking = await bookingRepo.findById(id);
   if (!booking) throw new AppError('Booking not found', 404);
   if (['completed', 'cancelled', 'refunded'].includes(booking.booking_status)) {
@@ -114,10 +114,10 @@ exports.cancel = async (id) => {
 
   await bookingRepo.update(id, { booking_status: 'cancelled' });
   await slotRepo.update(booking.slot_id, { status: 'available' });
-  return this.getById(id);
-};
+  return getById(id);
+}
 
-exports.checkin = async (id) => {
+export async function checkin(id) {
   const booking = await bookingRepo.findById(id);
   if (!booking) throw new AppError('Booking not found', 404);
   if (booking.booking_status !== 'confirmed') {
@@ -125,10 +125,10 @@ exports.checkin = async (id) => {
   }
   await bookingRepo.update(id, { booking_status: 'checked_in' });
   await slotRepo.update(booking.slot_id, { status: 'occupied' });
-  return this.getById(id);
-};
+  return getById(id);
+}
 
-exports.checkout = async (id) => {
+export async function checkout(id) {
   const booking = await bookingRepo.findById(id);
   if (!booking) throw new AppError('Booking not found', 404);
   if (booking.booking_status !== 'checked_in') {
@@ -136,5 +136,5 @@ exports.checkout = async (id) => {
   }
   await bookingRepo.update(id, { booking_status: 'checked_out' });
   await slotRepo.update(booking.slot_id, { status: 'available' });
-  return this.getById(id);
-};
+  return getById(id);
+}

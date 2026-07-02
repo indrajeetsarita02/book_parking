@@ -1,5 +1,5 @@
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
 
 function loadJSON(name) {
   const filePath = path.join(process.cwd(), 'data', `${name}.json`);
@@ -64,7 +64,7 @@ class JsonDB {
         else return false;
       } else if (Array.isArray(value)) {
         if (!value.includes(item[key])) return false;
-      } else if (item[key] !== value) {
+      } else if (item[key] != value) {
         return false;
       }
     }
@@ -177,7 +177,7 @@ class JsonDB {
 
 const instances = {};
 
-function db(collectionName) {
+export function db(collectionName) {
   if (!instances[collectionName]) {
     instances[collectionName] = new JsonDB(collectionName);
   }
@@ -190,7 +190,7 @@ const MODEL_MAP = {
   ParkingSlot: { collection: 'parking_slots', fk: 'slot_id' },
 };
 
-function resolveIncludes(rows, include) {
+export function resolveIncludes(rows, include) {
   if (!include || include.length === 0) return rows;
   return rows.map(row => {
     const joined = { ...row };
@@ -220,4 +220,4 @@ function resolveIncludes(rows, include) {
   });
 }
 
-module.exports = { db, JsonDB, resolveIncludes };
+export { JsonDB };

@@ -36,6 +36,7 @@ export function Header() {
 
         <nav className="hidden md:flex items-center gap-6">
           <Link href="/" className="text-sm text-muted-foreground hover:text-foreground">Home</Link>
+          <Link href="/parking" className="text-sm text-muted-foreground hover:text-foreground">Find Parking</Link>
           <Link href="/pricing" className="text-sm text-muted-foreground hover:text-foreground">Pricing</Link>
           <Link href="/about" className="text-sm text-muted-foreground hover:text-foreground">About</Link>
           <Link href="/contact" className="text-sm text-muted-foreground hover:text-foreground">Contact</Link>

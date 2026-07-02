@@ -1,8 +1,8 @@
-const paymentRepo = require('../repositories/payment-repo');
-const bookingRepo = require('../repositories/booking-repo');
-const { AppError } = require('../helpers/errors');
+import * as paymentRepo from '../repositories/payment-repo.js';
+import * as bookingRepo from '../repositories/booking-repo.js';
+import { AppError } from '../helpers/errors.js';
 
-exports.create = async (data) => {
+export async function create(data) {
   const booking = await bookingRepo.findById(data.booking_id);
   if (!booking) throw new AppError('Booking not found', 404);
 
@@ -21,9 +21,9 @@ exports.create = async (data) => {
   });
 
   return payment;
-};
+}
 
-exports.getAll = async ({ page = 1, limit = 10 }) => {
+export async function getAll({ page = 1, limit = 10 } = {}) {
   const offset = (page - 1) * limit;
   const { rows, count } = await paymentRepo.findAndCountAll({
     limit,
@@ -38,10 +38,10 @@ exports.getAll = async ({ page = 1, limit = 10 }) => {
       total: count, totalPages: Math.ceil(count / limit),
     },
   };
-};
+}
 
-exports.getById = async (id) => {
+export async function getById(id) {
   const payment = await paymentRepo.findById(id);
   if (!payment) throw new AppError('Payment not found', 404);
   return payment;
-};
+}

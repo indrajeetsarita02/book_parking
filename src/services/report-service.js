@@ -1,7 +1,6 @@
-const { db } = require('../lib/json-db');
-const { AppError } = require('../helpers/errors');
+import { db } from '../lib/json-db.js';
 
-exports.getDashboardStats = async () => {
+export async function getDashboardStats() {
   const today = new Date().toISOString().split('T')[0];
   const now = new Date();
   const firstOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -35,9 +34,9 @@ exports.getDashboardStats = async () => {
     occupiedSlots,
     utilization: totalSlots > 0 ? Math.round((occupiedSlots / totalSlots) * 100) : 0,
   };
-};
+}
 
-exports.getRevenueReport = async ({ startDate, endDate }) => {
+export async function getRevenueReport({ startDate, endDate } = {}) {
   const payments = db('payments').findAll({ where: { status: 'success' } });
   let filtered = payments;
   if (startDate) filtered = filtered.filter(p => new Date(p.createdAt) >= new Date(startDate));
@@ -46,9 +45,9 @@ exports.getRevenueReport = async ({ startDate, endDate }) => {
   const totalRevenue = filtered.reduce((sum, p) => sum + parseFloat(p.amount || 0), 0);
 
   return { totalRevenue, totalTransactions: filtered.length, payments: filtered };
-};
+}
 
-exports.getBookingReport = async ({ startDate, endDate }) => {
+export async function getBookingReport({ startDate, endDate } = {}) {
   let bookings = db('bookings').findAll();
   if (startDate) bookings = bookings.filter(b => b.date >= startDate);
   if (endDate) bookings = bookings.filter(b => b.date <= endDate);
@@ -63,4 +62,4 @@ exports.getBookingReport = async ({ startDate, endDate }) => {
     byStatus: statusCounts,
     bookings,
   };
-};
+}

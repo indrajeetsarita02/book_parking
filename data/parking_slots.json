@@ -32,9 +32,10 @@
     "slot_number": "C4",
     "floor": "Ground",
     "vehicle_type": "car",
-    "status": "available",
+    "status": "reserved",
     "price_per_hour": 50,
-    "id": 4
+    "id": 4,
+    "updatedAt": "2026-07-02T07:37:07.289Z"
   },
   {
     "location_id": 1,
@@ -97,9 +98,10 @@
     "slot_number": "B1",
     "floor": "Ground",
     "vehicle_type": "bike",
-    "status": "available",
+    "status": "reserved",
     "price_per_hour": 20,
-    "id": 11
+    "id": 11,
+    "updatedAt": "2026-07-02T07:43:28.491Z"
   },
   {
     "location_id": 1,
@@ -178,8 +180,9 @@
     "slot_number": "B10",
     "floor": "Ground",
     "vehicle_type": "bike",
-    "status": "available",
+    "status": "reserved",
     "price_per_hour": 20,
-    "id": 20
+    "id": 20,
+    "updatedAt": "2026-07-02T07:48:31.106Z"
   }
 ]

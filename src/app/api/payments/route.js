@@ -15,7 +15,7 @@ export const GET = withAuth(async (req) => {
 export const POST = withAuth(async (req) => {
   try {
     const body = await req.json();
-    const result = await paymentController.create(req);
+    const result = await paymentController.create(req, body);
     return NextResponse.json(result, { status: 201 });
   } catch (err) {
     return errorHandler(err);

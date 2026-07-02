@@ -1,19 +1,11 @@
-exports.success = (data, message = 'Success') => ({
-  success: true,
-  data,
-  message,
-});
+export function success(data, message = 'Success') {
+  return { success: true, data, message };
+}
 
-exports.paginated = (data, pagination, message = 'Success') => ({
-  success: true,
-  data,
-  pagination,
-  message,
-});
+export function paginated(data, pagination, message = 'Success') {
+  return { success: true, data, pagination, message };
+}
 
-exports.error = (message, statusCode = 500, errors = []) => ({
-  success: false,
-  message,
-  errors,
-  statusCode,
-});
+export function error(message, statusCode = 500, errors = []) {
+  return { success: false, message, errors, statusCode };
+}

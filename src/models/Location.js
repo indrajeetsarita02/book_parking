@@ -1,5 +1,5 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database');
+import { DataTypes } from 'sequelize';
+import sequelize from '../config/database.js';
 
 const Location = sequelize.define('Location', {
   id: {
@@ -53,4 +53,4 @@ const Location = sequelize.define('Location', {
   tableName: 'locations',
 });
 
-module.exports = Location;
+export default Location;

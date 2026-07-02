@@ -1,30 +1,30 @@
-const userService = require('../services/user-service');
-const { success, paginated } = require('../helpers/response');
+import * as userService from '../services/user-service.js';
+import { success, paginated } from '../helpers/response.js';
 
-exports.list = async (req) => {
+export async function list(req) {
   const { page, limit, search, role, status } = Object.fromEntries(
     new URL(req.url).searchParams.entries()
   );
   const result = await userService.getAll({ page, limit, search, role, status });
   return paginated(result.data, result.pagination);
-};
+}
 
-exports.getById = async (req) => {
+export async function getById(req) {
   const user = await userService.getById(req.params.id);
   return success(user);
-};
+}
 
-exports.create = async (req) => {
+export async function create(req) {
   const user = await userService.create(req.validatedBody);
   return success(user, 'User created successfully');
-};
+}
 
-exports.update = async (req) => {
+export async function update(req) {
   const user = await userService.update(req.params.id, req.validatedBody);
   return success(user, 'User updated successfully');
-};
+}
 
-exports.delete = async (req) => {
-  await userService.delete(req.params.id);
+export async function deleteUser(req) {
+  await userService.deleteUser(req.params.id);
   return success(null, 'User deleted successfully');
-};
+}
