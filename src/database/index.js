@@ -1,9 +1,9 @@
-const sequelize = require('../config/database');
-const User = require('../models/User');
-const Location = require('../models/Location');
-const ParkingSlot = require('../models/ParkingSlot');
-const Booking = require('../models/Booking');
-const Payment = require('../models/Payment');
+import sequelize from '../config/database.js';
+import User from '../models/User.js';
+import Location from '../models/Location.js';
+import ParkingSlot from '../models/ParkingSlot.js';
+import Booking from '../models/Booking.js';
+import Payment from '../models/Payment.js';
 
 User.hasMany(Booking, { foreignKey: 'user_id' });
 Booking.belongsTo(User, { foreignKey: 'user_id' });
@@ -33,4 +33,4 @@ async function initDatabase() {
   }
 }
 
-module.exports = { sequelize, initDatabase, User, Location, ParkingSlot, Booking, Payment };
+export { sequelize, initDatabase, User, Location, ParkingSlot, Booking, Payment };

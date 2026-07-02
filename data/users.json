@@ -151,5 +151,38 @@
     "password": "$2b$10$WFFWg/fjAOhxE96Kt4Llbe1Ucu80j4ZSa2O2dxFTuOIXy9QDyF59e",
     "createdAt": "2026-07-02T06:42:46.613Z",
     "updatedAt": "2026-07-02T06:42:46.613Z"
+  },
+  {
+    "id": 18,
+    "name": "Test4",
+    "email": "test4_esm@test.com",
+    "mobile": "9999999996",
+    "password": "$2b$10$Eg7TNOqs6lvk0D.Mb.IYD.DGLP6orX4eZa6f91leHkx3Ua8NlHunC",
+    "role": "customer",
+    "status": "active",
+    "createdAt": "2026-07-02T07:35:55.477Z",
+    "updatedAt": "2026-07-02T07:35:55.477Z"
+  },
+  {
+    "id": 19,
+    "name": "TestFinal",
+    "email": "final6_esm@test.com",
+    "mobile": "9999999995",
+    "password": "$2b$10$bPRoBis5INGeYeuf25jlBenUiJajBOciWfQoT0IsKcgRRvVXVUMBG",
+    "role": "customer",
+    "status": "active",
+    "createdAt": "2026-07-02T07:36:50.413Z",
+    "updatedAt": "2026-07-02T07:36:50.413Z"
+  },
+  {
+    "id": 20,
+    "name": "RegUser",
+    "email": "regfinal_esm@test.com",
+    "mobile": "9999999994",
+    "password": "$2b$10$94Vu/d0Rgp395i4Qja35gOriNyaEd6yH48ud3.irCTxJu2W0pQ1qe",
+    "role": "customer",
+    "status": "active",
+    "createdAt": "2026-07-02T07:37:05.520Z",
+    "updatedAt": "2026-07-02T07:37:05.520Z"
   }
 ]

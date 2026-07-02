@@ -1,9 +1,9 @@
-const bcrypt = require('bcryptjs');
-const userRepo = require('../repositories/user-repo');
-const { signToken } = require('../config/auth');
-const { AppError } = require('../helpers/errors');
+import bcrypt from 'bcryptjs';
+import * as userRepo from '../repositories/user-repo.js';
+import { signToken } from '../config/auth.js';
+import { AppError } from '../helpers/errors.js';
 
-exports.register = async ({ name, email, mobile, password }) => {
+export async function register({ name, email, mobile, password }) {
   const existing = await userRepo.findByEmail(email);
   if (existing) {
     throw new AppError('Email already registered', 409);
@@ -22,9 +22,9 @@ exports.register = async ({ name, email, mobile, password }) => {
     token,
     user: { id: user.id, name: user.name, email: user.email, mobile: user.mobile, role: user.role },
   };
-};
+}
 
-exports.login = async ({ email, password }) => {
+export async function login({ email, password }) {
   const user = await userRepo.findByEmail(email);
   if (!user || user.status === 'inactive') {
     throw new AppError('Invalid email or password', 401);
@@ -46,9 +46,9 @@ exports.login = async ({ email, password }) => {
       mobile: user.mobile, role: user.role, avatar: user.avatar,
     },
   };
-};
+}
 
-exports.getMe = async (userId) => {
+export async function getMe(userId) {
   const user = await userRepo.findById(userId);
   if (!user) throw new AppError('User not found', 404);
   return {
@@ -56,4 +56,4 @@ exports.getMe = async (userId) => {
     mobile: user.mobile, role: user.role, status: user.status,
     avatar: user.avatar, createdAt: user.createdAt,
   };
-};
+}

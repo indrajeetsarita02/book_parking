@@ -1,5 +1,5 @@
-const { Sequelize } = require('sequelize');
-const pg = require('pg');
+import { Sequelize } from 'sequelize';
+import pg from 'pg';
 
 const dbConfig = {
   dialect: 'postgres',
@@ -21,4 +21,4 @@ const dbConfig = {
 
 const sequelize = new Sequelize(dbConfig);
 
-module.exports = sequelize;
+export default sequelize;

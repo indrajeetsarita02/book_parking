@@ -1,8 +1,8 @@
-const locationRepo = require('../repositories/location-repo');
-const slotRepo = require('../repositories/slot-repo');
-const { AppError } = require('../helpers/errors');
+import * as locationRepo from '../repositories/location-repo.js';
+import * as slotRepo from '../repositories/slot-repo.js';
+import { AppError } from '../helpers/errors.js';
 
-exports.getAll = async ({ page = 1, limit = 10, city, state, status, search }) => {
+export async function getAll({ page = 1, limit = 10, city, state, status, search } = {}) {
   const offset = (page - 1) * limit;
   const where = {};
   if (city) where.city = city;
@@ -28,28 +28,28 @@ exports.getAll = async ({ page = 1, limit = 10, city, state, status, search }) =
       total: count, totalPages: Math.ceil(count / limit),
     },
   };
-};
+}
 
-exports.getById = async (id) => {
+export async function getById(id) {
   const location = await locationRepo.findById(id);
   if (!location) throw new AppError('Location not found', 404);
   const slots = await slotRepo.findByLocation(id);
   return { ...location, slots };
-};
+}
 
-exports.create = async (data) => {
+export async function create(data) {
   return locationRepo.create(data);
-};
+}
 
-exports.update = async (id, data) => {
+export async function update(id, data) {
   const location = await locationRepo.findById(id);
   if (!location) throw new AppError('Location not found', 404);
   await locationRepo.update(id, data);
-  return this.getById(id);
-};
+  return getById(id);
+}
 
-exports.delete = async (id) => {
+export async function deleteLocation(id) {
   const location = await locationRepo.findById(id);
   if (!location) throw new AppError('Location not found', 404);
-  await locationRepo.delete(id);
-};
+  await locationRepo.deleteLocation(id);
+}

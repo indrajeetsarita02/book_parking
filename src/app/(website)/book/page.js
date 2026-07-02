@@ -11,7 +11,7 @@ import { formatCurrency } from '@/lib/utils';
 export default function BookPage() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const { isAuthenticated, user } = useAuthStore();
+  const { isAuthenticated, isLoading, user } = useAuthStore();
   const slotId = searchParams.get('slot_id');
   const locationId = searchParams.get('location_id');
 
@@ -28,10 +28,10 @@ export default function BookPage() {
   });
 
   useEffect(() => {
-    if (!isAuthenticated && !user) {
+    if (!isLoading && !isAuthenticated) {
       router.push(`/login?redirect=/book?slot_id=${slotId}&location_id=${locationId}`);
     }
-  }, [isAuthenticated, user]);
+  }, [isLoading, isAuthenticated]);
 
   useEffect(() => {
     async function load() {

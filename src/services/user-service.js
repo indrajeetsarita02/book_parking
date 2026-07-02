@@ -1,8 +1,8 @@
-const bcrypt = require('bcryptjs');
-const userRepo = require('../repositories/user-repo');
-const { AppError } = require('../helpers/errors');
+import bcrypt from 'bcryptjs';
+import * as userRepo from '../repositories/user-repo.js';
+import { AppError } from '../helpers/errors.js';
 
-exports.getAll = async ({ page = 1, limit = 10, search, role, status }) => {
+export async function getAll({ page = 1, limit = 10, search, role, status } = {}) {
   const offset = (page - 1) * limit;
   const where = {};
   if (role) where.role = role;
@@ -27,24 +27,24 @@ exports.getAll = async ({ page = 1, limit = 10, search, role, status }) => {
       total: count, totalPages: Math.ceil(count / limit),
     },
   };
-};
+}
 
-exports.getById = async (id) => {
+export async function getById(id) {
   const user = await userRepo.findById(id);
   if (!user) throw new AppError('User not found', 404);
   return user;
-};
+}
 
-exports.create = async (data) => {
+export async function create(data) {
   const existing = await userRepo.findByEmail(data.email);
   if (existing) throw new AppError('Email already exists', 409);
 
   const hashedPassword = await bcrypt.hash(data.password, 10);
   const user = await userRepo.create({ ...data, password: hashedPassword });
   return user;
-};
+}
 
-exports.update = async (id, data) => {
+export async function update(id, data) {
   const user = await userRepo.findById(id);
   if (!user) throw new AppError('User not found', 404);
 
@@ -52,11 +52,11 @@ exports.update = async (id, data) => {
     data.password = await bcrypt.hash(data.password, 10);
   }
   await userRepo.update(id, data);
-  return this.getById(id);
-};
+  return getById(id);
+}
 
-exports.delete = async (id) => {
+export async function deleteUser(id) {
   const user = await userRepo.findById(id);
   if (!user) throw new AppError('User not found', 404);
-  await userRepo.delete(id);
-};
+  await userRepo.deleteUser(id);
+}

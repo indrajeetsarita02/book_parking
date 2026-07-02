@@ -7,8 +7,9 @@ import { useAuth } from '@/hooks/use-auth';
 
 const navItems = [
   { href: '/', label: 'Home', icon: '🏠' },
-  { href: '/parking', label: 'Search', icon: '🔍' },
-  { href: '/bookings', label: 'Bookings', icon: '📋' },
+  { href: '/parking', label: 'Find Parking', icon: '🅿️' },
+  { href: '/pricing', label: 'Pricing', icon: '💰' },
+  { href: '/bookings', label: 'My Bookings', icon: '📋' },
   { href: '/notifications', label: 'Alerts', icon: '🔔' },
   { href: '/profile', label: 'Profile', icon: '👤' },
 ];

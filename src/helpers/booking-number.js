@@ -1,7 +1,7 @@
-const { db } = require('../lib/json-db');
+import { db } from '../lib/json-db.js';
 const BOOKING_NUMBER_PREFIX = 'PBK';
 
-async function generateBookingNumber() {
+export async function generateBookingNumber() {
   const date = new Date();
   const yy = date.getFullYear().toString().slice(-2);
   const mm = String(date.getMonth() + 1).padStart(2, '0');
@@ -14,5 +14,3 @@ async function generateBookingNumber() {
 
   return `${BOOKING_NUMBER_PREFIX}${dateStr}${seq}`;
 }
-
-module.exports = { generateBookingNumber };

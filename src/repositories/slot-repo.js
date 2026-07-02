@@ -1,23 +1,35 @@
-const { db, resolveIncludes } = require('../lib/json-db');
+import { db, resolveIncludes } from '../lib/json-db.js';
 
-exports.findAndCountAll = ({ where, limit, offset, include, order } = {}) => {
+export function findAndCountAll({ where, limit, offset, include, order } = {}) {
   const result = db('parking_slots').findAndCountAll({ where, limit, offset, order });
   return { rows: resolveIncludes(result.rows, include), count: result.count };
-};
+}
 
-exports.findAll = ({ where, include, order } = {}) => {
+export function findAll({ where, include, order } = {}) {
   const rows = db('parking_slots').findAll({ where, order });
   return resolveIncludes(rows, include);
-};
+}
 
-exports.findById = (id) => db('parking_slots').findById(id);
+export function findById(id) {
+  return db('parking_slots').findById(id);
+}
 
-exports.findByLocation = (locationId) => db('parking_slots').findAll({ where: { location_id: Number(locationId) } });
+export function findByLocation(locationId) {
+  return db('parking_slots').findAll({ where: { location_id: Number(locationId) } });
+}
 
-exports.create = (data) => db('parking_slots').create(data);
+export function create(data) {
+  return db('parking_slots').create(data);
+}
 
-exports.bulkCreate = (data) => db('parking_slots').bulkCreate(data);
+export function bulkCreate(data) {
+  return db('parking_slots').bulkCreate(data);
+}
 
-exports.update = (id, data) => db('parking_slots').update(id, data);
+export function update(id, data) {
+  return db('parking_slots').update(id, data);
+}
 
-exports.delete = (id) => db('parking_slots').delete(id);
+export function deleteSlot(id) {
+  return db('parking_slots').delete(id);
+}
