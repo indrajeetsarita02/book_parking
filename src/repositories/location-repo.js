@@ -1,25 +1,25 @@
 import { db } from '../lib/json-db.js';
 
-export function findAndCountAll(options) {
+export async function findAndCountAll(options) {
   return db('locations').findAndCountAll(options);
 }
 
-export function findAll(options) {
+export async function findAll(options) {
   return db('locations').findAll(options);
 }
 
-export function findById(id) {
+export async function findById(id) {
   return db('locations').findById(id);
 }
 
-export function create(data) {
+export async function create(data) {
   return db('locations').create(data);
 }
 
-export function update(id, data) {
+export async function update(id, data) {
   return db('locations').update(id, data);
 }
 
-export function deleteLocation(id) {
+export async function deleteLocation(id) {
   return db('locations').delete(id);
 }

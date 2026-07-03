@@ -12,26 +12,27 @@ const DETAIL_INCLUDE = [
   { model: { name: 'ParkingSlot' }, attributes: ['id', 'slot_number', 'floor', 'price_per_hour'] },
 ];
 
-export function findAndCountAll(options) {
+export async function findAndCountAll(options) {
   const { include, ...rest } = options;
-  const result = db('bookings').findAndCountAll(rest);
-  return { rows: resolveIncludes(result.rows, include || DEFAULT_INCLUDE), count: result.count };
+  const result = await db('bookings').findAndCountAll(rest);
+  const rows = await resolveIncludes(result.rows, include || DEFAULT_INCLUDE);
+  return { rows, count: result.count };
 }
 
-export function findAll(options) {
+export async function findAll(options) {
   const { include, ...rest } = options;
-  const rows = db('bookings').findAll(rest);
+  const rows = await db('bookings').findAll(rest);
   return resolveIncludes(rows, include || DEFAULT_INCLUDE);
 }
 
-export function findById(id) {
-  const row = db('bookings').findById(id);
+export async function findById(id) {
+  const row = await db('bookings').findById(id);
   if (!row) return null;
-  const resolved = resolveIncludes([row], DETAIL_INCLUDE);
+  const resolved = await resolveIncludes([row], DETAIL_INCLUDE);
   return resolved[0] || null;
 }
 
-export function findOverlapping(slotId, date, startTime, endTime) {
+export async function findOverlapping(slotId, date, startTime, endTime) {
   return db('bookings').findAll({
     where: {
       slot_id: Number(slotId),
@@ -41,14 +42,14 @@ export function findOverlapping(slotId, date, startTime, endTime) {
   });
 }
 
-export function create(data) {
+export async function create(data) {
   return db('bookings').create(data);
 }
 
-export function update(id, data) {
+export async function update(id, data) {
   return db('bookings').update(id, data);
 }
 
-export function deleteBooking(id) {
+export async function deleteBooking(id) {
   return db('bookings').delete(id);
 }
