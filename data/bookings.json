@@ -279,5 +279,25 @@
     "booking_status": "confirmed",
     "createdAt": "2026-07-02T07:48:31.104Z",
     "updatedAt": "2026-07-02T07:58:54.637Z"
+  },
+  {
+    "id": 16,
+    "booking_number": "PBK2607020005",
+    "user_id": 7,
+    "location_id": 1,
+    "slot_id": 16,
+    "vehicle_number": "DL90WE4598",
+    "vehicle_type": "bike",
+    "date": "2026-07-02",
+    "start_time": "09:00",
+    "end_time": "10:00",
+    "hours": 1,
+    "amount": 20,
+    "tax": 3.5999999999999996,
+    "total_amount": 23.6,
+    "payment_status": "pending",
+    "booking_status": "pending",
+    "createdAt": "2026-07-02T08:09:38.564Z",
+    "updatedAt": "2026-07-02T08:09:38.564Z"
   }
 ]
