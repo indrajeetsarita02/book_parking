@@ -144,9 +144,10 @@
     "slot_number": "B6",
     "floor": "Ground",
     "vehicle_type": "bike",
-    "status": "available",
+    "status": "reserved",
     "price_per_hour": 20,
-    "id": 16
+    "id": 16,
+    "updatedAt": "2026-07-02T08:09:38.565Z"
   },
   {
     "location_id": 1,

@@ -72,6 +72,13 @@ export default function LoginPage() {
               <Link href="/register" className="text-primary hover:underline">Sign up</Link>
             </div>
           </form>
+          <div className="mt-6 p-3 rounded-lg bg-blue-50 border border-blue-200">
+            <p className="text-xs font-semibold text-blue-700 mb-2">Demo Credentials</p>
+            <div className="space-y-1 text-xs text-blue-600">
+              <p><span className="font-medium">Admin:</span> admin@parking.com / admin123</p>
+              <p><span className="font-medium">User:</span> user@parking.com / admin123</p>
+            </div>
+          </div>
         </CardContent>
       </Card>
     </div>
